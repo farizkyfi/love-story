@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Episode 3 — Almost Real</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="episode-page">
+
+  <!-- BACK BUTTON -->
+  <button class="back-btn" onclick="goBack()">← Episodes</button>
+
+  <div class="episode-container fade-in">
+
+    <!-- MEDIA -->
+    <div class="episode-media">
+      <!-- Background blur -->
+      <video class="bg"
+          src="img/episode3.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+      ></video>
+
+      <!-- Foreground video -->
+      <video class="fg"
+          src="img/episode3.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+      ></video>
+    </div>
+
+    <!-- STORY -->
+    <div class="episode-text">
+      <h2>EPISODE 3</h2>
+      <h1>Almost Real</h1>
+
+      <p id="story" class="typing"></p>
+    </div>
+
+  </div>
+
+  <script>
+    const text = `It started to feel different.
+
+Not just late night talks.
+Not just random jokes.
+Not just “goodnight” messages.
+
+It felt real.
+
+We talked about things that mattered.
+Dreams.
+Fears.
+What ifs.
+
+Sometimes I imagined what it would be like
+if distance didn’t exist.
+
+If we were in the same city.
+If we could walk side by side.
+If I could see her smile without a screen between us.
+
+There were moments
+where everything felt possible.
+
+But there was also silence.
+The kind that makes you overthink.
+The kind that makes you wonder
+if you’re the only one feeling this way.
+
+It was never official.
+
+But it was never nothing either.
+
+And that’s what made it dangerous.`;
+
+    const target = document.getElementById("story");
+    let index = 0;
+
+    function typeStory() {
+      if (index < text.length) {
+        target.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeStory, 35);
+      } else {
+        localStorage.setItem("ep3Done", "true");
+      }
+    }
+
+    window.onload = typeStory;
+
+    function goBack() {
+      window.location.href = "episodes.html";
+    }
+  </script>
+
+<audio id="bgMusic" loop>
+  <source src="audio/bg-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+if (!localStorage.getItem("musicStarted")) {
+  music.volume = 0.4;
+  music.play().then(() => {
+    localStorage.setItem("musicStarted", "true");
+  }).catch(() => {
+    document.addEventListener("click", () => {
+      music.play();
+      localStorage.setItem("musicStarted", "true");
+    }, { once: true });
+  });
+} else {
+  music.volume = 0.4;
+  music.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>

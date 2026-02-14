@@ -1,0 +1,233 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Background */
+.bg-blur {
+  position: fixed;
+  inset: 0;
+  background: url("../img/hero.png") center/cover no-repeat;
+  filter: blur(14px) scale(1.1);
+  z-index: -2;
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: -1;
+}
+
+/* Container */
+.episodes-container {
+  padding: 60px 8%;
+}
+
+/* Header */
+.episodes-header {
+  margin-bottom: 40px;
+}
+
+.episodes-header h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.episodes-header p {
+  opacity: 0.8;
+}
+
+/* Episode List */
+.episode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Episode Card */
+.episode-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.episode-card.active:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.12);
+}
+
+/* Info */
+.episode-info {
+  max-width: 70%;
+}
+
+.episode-number {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.episode-info h2 {
+  margin: 6px 0;
+  font-size: 22px;
+}
+
+.episode-info p {
+  opacity: 0.85;
+  font-size: 14px;
+}
+
+/* Buttons */
+.btn-play {
+  text-decoration: none;
+  background: #e50914;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.btn-play:hover {
+  background: #ff1e28;
+}
+
+.btn-locked {
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+/* Locked State */
+.episode-card.locked {
+  opacity: 0.5;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .episodes-container {
+    padding: 40px 6%;
+  }
+
+  .episode-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .episode-info {
+    max-width: 100%;
+  }
+
+  .btn-play, .btn-locked {
+    align-self: flex-end;
+  }
+}
+
+/* =====================
+   PAGE TRANSITION
+===================== */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease;
+}
+
+.page-transition.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.transition-text {
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.page-transition.active .transition-text {
+  opacity: 0.85;
+  transform: translateY(0);
+}
+
+.episode-card {
+  transition: all 0.4s ease;
+}
+
+.episode-card.locked {
+  opacity: 0.4;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.episode-card.unlocked {
+  opacity: 1;
+  filter: blur(0);
+  animation: unlockGlow 0.5s ease;
+}
+
+@keyframes unlockGlow {
+  from {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 rgba(229,9,20,0);
+  }
+  to {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(229,9,20,0.35);
+  }
+}
+
+.episode-card.ongoing {
+    opacity: 0.7;
+    background: rgba(255,255,255,0.05);
+    border: 1px dashed rgba(255,255,255,0.2);
+}
+
+.episode-card.ongoing .btn-play {
+    background: #444;
+    cursor: not-allowed;
+}
+
+.reward-btn {
+  margin-top: 30px;
+  padding: 14px 32px;
+  background: linear-gradient(45deg, #ff4d6d, #ff758f);
+  border: none;
+  border-radius: 30px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.4s;
+}
+
+.reward-btn:hover {
+  transform: scale(1.07);
+}
+
+.show-btn {
+  opacity: 1;
+  pointer-events: auto;
+}

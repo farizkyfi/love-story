@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Episodes | Our Story</title>
+
+  <link rel="stylesheet" href="css/episodes.css" />
+</head>
+<body>
+
+  <!-- Background Blur -->
+  <div class="bg-blur"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Content -->
+  <main class="episodes-container">
+
+    <header class="episodes-header">
+      <h1>Episodes</h1>
+      <p>Every chapter has a beginning.</p>
+    </header>
+
+    <section class="episode-list">
+
+      <!-- Episode 1 -->
+      <div class="episode-card active">
+        <div class="episode-info">
+          <span class="episode-number">Episode 1</span>
+          <h2>The First Meet</h2>
+          <p>It started from something simple… and became something more.</p>
+        </div>
+        <button class="btn-play" onclick="playEpisode(1)">
+          ▶ Play
+        </button>
+      </div>
+
+      <!-- Episode 2 (Locked) -->
+      <div class="episode-card locked" id="episode2">
+        <div class="episode-info">
+          <span class="episode-number">Episode 2</span>
+          <h2>Falling Slowly</h2>
+          <p>Some conversations were never meant to be just conversations.</p>
+        </div>
+        <button class="btn-play" disabled>🔒 Locked</button>
+      </div>
+
+      <!-- Episode 3 (Locked) -->
+      <div class="episode-card locked" id="episode3">
+        <div class="episode-info">
+          <span class="episode-number">Episode 3</span>
+          <h2>Almost Real</h2>
+          <p>We never said what we were. But it was more than nothing</p>
+        </div>
+        <button class="btn-play" disabled>🔒 Locked</button>
+      </div>
+
+      <!-- Episode 4 (Locked) -->
+      <div class="episode-card locked" id="episode4">
+        <div class="episode-info">
+          <span class="episode-number">Episode 4</span>
+          <h2>Between The Lines</h2>
+          <p>We never said what we were. But it was more than nothing</p>
+        </div>
+        <button class="btn-play" disabled>🔒 Locked</button>
+      </div>
+
+      <button id="rewardBtn" class="reward-btn">
+        🎁 Claim Your Reward
+      </button>
+
+      <!-- Episode 5 (On Going) -->
+      <div class="episode-card ongoing" id="episode5">
+        <div class="episode-info">
+          <span class="episode-number">Episode 5</span>
+          <h2>On Going...</h2>
+          <p>Not everything unfinished is over.</p>
+        </div>
+        <button class="btn-play" disabled>
+          ⏳ In Progress
+        </button>
+      </div>
+    </section>
+
+  </main>
+  
+  <div class="page-transition" id="pageTransition">
+  <div class="transition-text" id="transitionText"></div>
+  </div>
+  
+  <script>
+    const ep2Btn = document.getElementById("ep2");
+    const ep3Btn = document.getElementById("ep3");
+    const ep4Btn = document.getElementById("ep4");
+
+    if (localStorage.getItem("ep1Done") === "true") {
+      ep2Btn.classList.remove("locked");
+    }
+
+    if (localStorage.getItem("ep2Done") === "true") {
+      ep3Btn.classList.remove("locked");
+    }
+
+    if (localStorage.getItem("ep3Done") === "true") {
+      ep4Btn.classList.remove("locked");
+    }
+  </script>
+
+  <script>
+    document.getElementById("rewardBtn").addEventListener("click", function() {
+      window.location.href = "reward.html";
+    });
+  </script>
+
+  <script src="js/episodes.js"></script>
+
+    <audio id="bgMusic" loop>
+    <source src="audio/bg-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+  const music = document.getElementById("bgMusic");
+
+  if (!localStorage.getItem("musicStarted")) {
+    music.volume = 0.4;
+    music.play().then(() => {
+      localStorage.setItem("musicStarted", "true");
+    }).catch(() => {
+      document.addEventListener("click", () => {
+        music.play();
+        localStorage.setItem("musicStarted", "true");
+      }, { once: true });
+    });
+  } else {
+    music.volume = 0.4;
+    music.play().catch(()=>{});
+  }
+  </script>
+
+</body>
+</html>

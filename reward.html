@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Valentine Reward 💝</title>
+  <link rel="stylesheet" href="css/reward.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="reward-container">
+    <h1 class="title">Happy Valentine ❤️</h1>
+
+    <img src="img/bouquet.png" alt="Bouquet" class="bouquet">
+
+    <p class="message">
+      This bouquet is for you.  
+      Thank you for watching every little story unfold 🌸  
+      You’re my favorite chapter.
+    </p>
+
+    <button class="back-btn" onclick="goBack()">Back to Episodes</button>
+  </div>
+
+<script>
+function goBack(){
+  window.location.href = "episodes.html";
+}
+</script>
+
+<audio id="bgMusic" loop>
+  <source src="audio/bg-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+if (!localStorage.getItem("musicStarted")) {
+  music.volume = 0.4;
+  music.play().then(() => {
+    localStorage.setItem("musicStarted", "true");
+  }).catch(() => {
+    document.addEventListener("click", () => {
+      music.play();
+      localStorage.setItem("musicStarted", "true");
+    }, { once: true });
+  });
+} else {
+  music.volume = 0.4;
+  music.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>

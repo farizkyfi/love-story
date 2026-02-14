@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Episode 2 — Falling Slowly</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="episode-page">
+
+  <!-- BACK BUTTON -->
+  <button class="back-btn" onclick="goBack()">← Episodes</button>
+
+  <div class="episode-container fade-in">
+
+    <!-- MEDIA -->
+    <div class="episode-media">
+    <!-- Background blur -->
+    <video class="bg"
+        src="img/episode2.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+    ></video>
+
+    <!-- Foreground video -->
+    <video class="fg"
+        src="img/episode2.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+    ></video>
+    </div>
+
+    <!-- STORY -->
+    <div class="episode-text">
+      <h2>EPISODE 2</h2>
+      <h1>Falling Slowly</h1>
+
+      <p id="story" class="typing"></p>
+    </div>
+
+  </div>
+
+  <script>
+    const text = `We never planned to talk every day.
+It just… happened.
+
+Some nights started with a simple “are you online?”
+And somehow ended with stories we never meant to tell.
+
+Distance didn’t really matter.
+Even though we were miles apart,
+she felt closer than most people around me.
+
+She listened.
+Not to reply.
+But to understand.
+
+I began to notice small things.
+How I smiled at my screen.
+How time felt lighter when she was there.
+How silence didn’t feel awkward anymore.
+
+Nothing was said.
+Nothing was promised.
+
+But somewhere between those conversations,
+I realized something had changed.
+
+I wasn’t just talking to her anymore.
+
+I was slowly falling.`;
+
+    const target = document.getElementById("story");
+    let index = 0;
+
+    function typeStory() {
+      if (index < text.length) {
+        target.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeStory, 35);
+      } else {
+        localStorage.setItem("ep2Done", "true");
+      }
+    }
+
+    window.onload = typeStory;
+
+    function goBack() {
+      window.location.href = "episodes.html";
+    }
+  </script>
+
+<audio id="bgMusic" loop>
+  <source src="audio/bg-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+if (!localStorage.getItem("musicStarted")) {
+  music.volume = 0.4;
+  music.play().then(() => {
+    localStorage.setItem("musicStarted", "true");
+  }).catch(() => {
+    document.addEventListener("click", () => {
+      music.play();
+      localStorage.setItem("musicStarted", "true");
+    }, { once: true });
+  });
+} else {
+  music.volume = 0.4;
+  music.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Episode 1 — The First Meet</title>
+  <link rel="stylesheet" href="css/episode-1.css">
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="episode-bg"></div>
+  <div class="episode-overlay"></div>
+
+  <section class="episode-container fade-in">
+
+    <h4 class="ep-label">Episode 1</h4>
+    <h1 class="ep-title">The First Meet</h1>
+
+    <div class="story-box">
+      <p id="storyText" class="typing-text"></p>
+    </div>
+
+    <!-- Continue Button -->
+    <button id="continueBtn" class="btn-continue">
+      Continue →
+    </button>
+
+  </section>
+
+  <script src="js/episode-1.js"></script>
+
+  <audio id="bgMusic" loop>
+  <source src="audio/bg-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+if (!localStorage.getItem("musicStarted")) {
+  music.volume = 0.4;
+  music.play().then(() => {
+    localStorage.setItem("musicStarted", "true");
+  }).catch(() => {
+    document.addEventListener("click", () => {
+      music.play();
+      localStorage.setItem("musicStarted", "true");
+    }, { once: true });
+  });
+} else {
+  music.volume = 0.4;
+  music.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>
